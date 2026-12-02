@@ -4,3 +4,6 @@ dist/
 # Local database URL. api/.env.example stays in git.
 .env
 !.env.example
+
+# The client's .env only holds the public API URL, so it is committed.
+!client/.env
