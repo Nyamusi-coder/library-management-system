@@ -1,0 +1,27 @@
+export const DEFAULT_FINE_RATE_PER_DAY = 0.5
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000
+
+/**
+ * Fine for a book returned after its due date.
+ * Every started day of lateness counts as a full day, so 1 hour late = 1 day.
+ * Returns 0 when the book is returned on time or early.
+ */
+export function calculateFine(
+  dueDate: Date,
+  returnDate: Date,
+  ratePerDay: number,
+): number {
+  if (Number.isNaN(dueDate.getTime()) || Number.isNaN(returnDate.getTime())) {
+    throw new RangeError('dueDate and returnDate must be valid dates')
+  }
+  if (!Number.isFinite(ratePerDay) || ratePerDay < 0) {
+    throw new RangeError('ratePerDay must be a non-negative number')
+  }
+
+  const lateMs = returnDate.getTime() - dueDate.getTime()
+  if (lateMs <= 0) return 0
+
+  const daysLate = Math.ceil(lateMs / MS_PER_DAY)
+  return Math.round(daysLate * ratePerDay * 100) / 100
+}

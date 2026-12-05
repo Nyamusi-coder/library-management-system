@@ -7,7 +7,7 @@
     "db:migrate": "dotenv -e api/.env -- prisma migrate dev --schema api/prisma/schema.prisma",
     "db:seed": "dotenv -e api/.env -- prisma db seed --schema api/prisma/schema.prisma",
     "typecheck": "tsc --noEmit",
-    "test": "tsc --noEmit",
+        "test": "tsc --noEmit && jest",
     "postinstall": "prisma generate --schema api/prisma/schema.prisma"
   },
   "prisma": {
@@ -34,10 +34,14 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@swc/core": "^1.16.22",
+    "@swc/jest": "^0.2.39",
     "@types/bcrypt": "^6.0.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.6",
     "@types/passport-jwt": "^4.0.1",
     "dotenv-cli": "^8.0.0",
+    "jest": "^30.5.2",
     "prisma": "^5.22.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
